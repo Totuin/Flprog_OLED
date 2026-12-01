@@ -50,6 +50,9 @@ public:
   void secondDebugCallback(FlprogOledDebugCallback callback) { _secondDebugCallback = callback; };
 
   void setMode(uint8_t mode) { _mode = mode; };
+  void setBGR(uint8_t bgr) { _bgr = bgr; };
+  void setInvert(uint8_t invert) { _invert = invert; };
+  void setFrameFormat(uint8_t frameFormat) { _frameFormat = frameFormat; };
 
   RT_HW_OLED_Device _device;
 
@@ -76,4 +79,7 @@ protected:
   uint8_t _mirrorY = 0;
   int32_t _sendSizePacket = 0;
   uint8_t _mode = 0;
+  uint8_t _bgr = 255;
+  uint8_t _invert = 255;
+  uint8_t _frameFormat = 255;
 };

@@ -18,6 +18,19 @@ void FlprogOledAbstractChip::pool(bool en)
       }
     }
     busInit();
+
+    if (_bgr != 255)
+    {
+      _device.setBGR(_bgr);
+    }
+    if (_invert != 255)
+    {
+      _device.setInvert(_invert);
+    }
+    if (_frameFormat != 255)
+    {
+      _device.setFrameFormat(_frameFormat);
+    }
     _device.setPeriodLimit(_periodLimit);
     _device.setScreenSize(_width, _height);
     _device.modeScreen = _mode;
@@ -39,4 +52,3 @@ void FlprogOledAbstractChip::pool(bool en)
     _status = FLPROG_READY_STATUS;
   }
 }
-
